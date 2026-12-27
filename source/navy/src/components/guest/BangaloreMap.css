@@ -1,0 +1,199 @@
+.city-atlas {
+  --stamp:#214f84;
+  --wash:#e7eef7;
+  --line:#c9d2df;
+  --rail:clamp(4.6rem, 21vw, 6.25rem);
+  --map-width:min(100vw - .5rem, 35rem);
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,1fr);
+  position:relative;
+  width:var(--map-width);
+  margin:1.15rem 0 0;
+  margin-inline-start:calc((100% - var(--map-width)) / 2);
+  gap:.9rem;
+  color:var(--ink);
+}
+.city-atlas button { min-height:44px; min-width:44px; }
+
+/* The drawing and place list share a row, leaving both edges for categories. */
+.city-drawing {
+  position:relative;
+  container-type:inline-size;
+  display:grid;
+  justify-content:space-between;
+  grid-template-rows:repeat(5,1fr);
+  border-radius:var(--edge);
+  border:1px solid var(--paper);
+  background:var(--paper);
+  grid-area:1 / 1;
+  min-height:clamp(21rem, 60svh, min(37rem, var(--map-width) * 1.3));
+  box-shadow:0 0 0 2px var(--paper),0 12px 28px #071b3d55;
+  align-self:stretch;
+  grid-template-columns:repeat(2,var(--rail));
+  padding:.5rem .2rem;
+  --poster-position:center bottom;
+}
+/* Crop the printed title as before, cooling only the paper behind the controls. */
+.city-drawing::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:url("/img/bangalore-poster.png") var(--poster-position) / 100% auto no-repeat;
+  filter:saturate(.79);
+  pointer-events:none;
+}
+.city-drawing button {
+  position:relative;
+  display:grid;
+  place-items:center;
+  align-self:center;
+  min-height:max(44px,13cqw);
+}
+.city-drawing button span {
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  justify-content:center;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid #526985;
+  border-radius:.65rem;
+  box-shadow:0 2px 6px #0c234030;
+  font-weight:700;
+  line-height:1.25;
+  width:100%;
+  min-height:clamp(52px, 7.8svh, 70px);
+  gap:.35rem;
+  padding:.3rem 0;
+  font-size:clamp(.75rem,3.4vw,.94rem);
+  letter-spacing:-.02em;
+}
+.city-drawing button svg { width:clamp(19px,5.8vw,26px); height:auto }
+.city-drawing button[aria-pressed=true] span {
+  color:var(--paper);
+  background:var(--ink);
+  border-color:var(--paper);
+  box-shadow:0 0 0 1px var(--ink),0 3px 8px #10294e40;
+  text-decoration:underline;
+  text-underline-offset:.18em;
+}
+.city-drawing button[aria-pressed=true] svg { color:var(--paper) }
+.city-atlas .city-drawing button:focus-visible { outline:none }
+.city-drawing button:focus-visible span {
+  outline:3px solid var(--stamp);
+  outline-offset:3px;
+  box-shadow:0 0 0 7px white;
+}
+.city-postcard button, #city-picks header { display:flex; align-items:center; justify-content:center }
+.city-postcard button {
+  border-radius:2rem;
+  background:var(--paper);
+  color:var(--ink);
+}
+.city-actions button { width:100%; gap:.4rem; font-weight:600 }
+#city-picks h3 { font-family:var(--font-serif); line-height:1.35; letter-spacing:-.035em }
+.city-copy li { border-top:1px solid var(--line) }
+.city-copy a { display:flex; align-items:center; min-width:0; overflow-wrap:anywhere }
+.city-copy strong { display:flex; align-items:center; justify-content:space-between; width:100% }
+.city-copy strong svg { flex:none; color:var(--stamp) }
+@media (hover:hover) {
+  .city-copy a:hover strong { text-decoration:underline; text-underline-offset:3px }
+  .city-drawing button[aria-pressed=false]:hover span,
+  .city-postcard button:hover { background:var(--wash) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .city-drawing button span { transition:color .16s, background-color .16s, border-color .16s }
+  .city-copy { animation:postcard-in .2s ease-out }
+  @keyframes postcard-in { from { opacity:.5; translate:6px 0 } }
+}
+.city-postcard { display:contents; }
+#city-picks {
+  grid-area:1 / 1;
+  z-index:1;
+  margin:.6rem calc(var(--rail) + .68rem);
+  padding:.25rem .55rem;
+  background:var(--paper);
+  border:1px solid #97a8bc;
+  border-radius:var(--edge);
+  box-shadow:0 4px 15px #081d4140;
+  min-width:0;
+}
+#city-picks header { margin:0; min-height:clamp(44px,6.4svh,58px); }
+#city-picks h3 {
+  margin:auto;
+  font-size:clamp(1.12rem, 5.4vw, 1.55rem);
+  font-weight:600;
+  text-align:center;
+}
+#city-picks h3 svg { display:none; }
+.city-copy a { padding:.58rem 0; min-height:clamp(48px,6.8svh,62px); }
+.city-copy strong { font-size:clamp(.9rem,4.1vw,1.05rem); gap:.2rem; line-height:1.35; }
+.city-copy strong svg { width:13px; }
+.city-actions { grid-area:2 / 1; margin-inline:3.65rem; }
+.city-actions button { display:flex; align-items:center; font-size:1rem; }
+.city-actions button, #city-picks header button { min-height:48px; min-width:48px; }
+#city-picks header button {
+  position:absolute;
+  bottom:0;
+
+}
+#city-picks header button:first-of-type { left:.25rem; }
+#city-picks header button:last-of-type { right:.25rem; }
+
+@media (min-width:821px) {
+  .city-atlas {
+    --rail:clamp(8rem,15vw,9.75rem);
+    --map-width:min(100%,56rem);
+    margin:1.75rem auto 0;
+    gap:1.25rem;
+  }
+  .city-drawing {
+    min-height:clamp(30rem,61svh,38rem);
+    padding:.65rem 3%;
+    --poster-position:center 91%;
+    box-shadow:0 0 0 4px var(--paper),0 15px 36px #071b3d55;
+  }
+  .city-drawing button span {
+    min-height:clamp(4rem,8svh,4.8rem);
+    font-size:1.05rem;
+    gap:.22rem;
+  }
+  #city-picks {
+    width:min(45%,24.5rem);
+    justify-self:center;
+    margin:1rem 0;
+    padding:.65rem 1.3rem;
+    box-shadow:0 0 0 3px var(--paper),0 5px 22px #10294e40;
+  }
+  #city-picks h3 { font-size:1.65rem }
+  .city-copy a { padding-block:.8rem }
+  .city-copy strong { gap:.65rem }
+  .city-copy strong svg { width:16px; height:16px }
+  .city-actions { width:16rem; margin-inline:auto }
+  #city-picks header button:first-of-type { left:calc(50% - 12rem) }
+  #city-picks header button:last-of-type { right:calc(50% - 12rem) }
+}
+
+
+@media (max-width:355px) {
+  #city-picks { padding-inline:.4rem; }
+  .city-copy strong {
+    display:block;
+    font-size:.875rem;
+    color:var(--stamp);
+    text-decoration:underline;
+    text-underline-offset:.18em;
+  }
+  .city-copy strong svg { display:none; }
+}
+
+@media (max-width:820px) and (max-height:620px) {
+  #city.wedding-city { padding-block:.75rem; }
+  .wedding-invitation:not(:has(.theme-picker)) #city { scroll-margin-top:0; }
+  .city-atlas { gap:.65rem; margin-top:.9rem; }
+}
+@media (max-width:820px) and (max-height:420px) and (orientation:landscape) {
+  .city-drawing { min-height:clamp(18rem, 100svh - 4rem, 20.75rem); }
+}

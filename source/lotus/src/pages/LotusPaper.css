@@ -1,0 +1,217 @@
+/* Site 2 uses the original 736 × 1308 watercolor. Its lower 24% contains the flower. */
+:root[data-invite-theme=lotus] {
+  --petal: #873e53;
+  --petal-rule: #873e535e;
+}
+/* Size the original print against each section so even a tall stack of
+   events shows only the paper in its upper two thirds. The 1308:736
+   ratio also keeps the print wide enough to avoid seams on desktop. */
+:root[data-invite-theme=lotus] #root::before,
+:root[data-invite-theme=lotus] .wedding-poster::before { content:none }
+:root[data-invite-theme=lotus] .wedding-invitation {
+  background:var(--lotus-paper);
+  overflow-x:clip;
+}
+:root[data-invite-theme=lotus] .event-grid {
+  position:relative;
+  isolation:isolate;
+  padding-top:clamp(1.6rem,3vw,2.75rem);
+}
+:root[data-invite-theme=lotus] .event-grid::before {
+  content:"";
+  position:absolute;
+  inset:0 calc(50% - 50vw);
+  z-index:-1;
+  pointer-events:none;
+}
+:root[data-invite-theme=lotus] :is(.wedding-poster,.wedding-city),
+:root[data-invite-theme=lotus] .event-grid::before {
+  background:var(--lotus-paper) var(--invite-art) center top / auto max(150%,100rem,178vw) no-repeat;
+  color:var(--ink);
+}
+:root[data-invite-theme=lotus] .wedding-poster {
+  text-shadow:none;
+  min-height:0;
+  padding-block:clamp(2.5rem,6svh,4.5rem) 0;
+}
+:root[data-invite-theme=lotus] .city-postcard button { box-shadow:inset 0 0 0 1px #647891 }
+:root[data-invite-theme=lotus] .wedding-city h2 i { color:var(--petal) }
+:root[data-invite-theme=lotus] .wedding-poster .wedding-date {
+  color:var(--petal);
+  font-size:clamp(.84rem,1.15vw,1rem);
+  letter-spacing:.15em;
+}
+:root[data-invite-theme=lotus] .wedding-poster h1 {
+  font-size:clamp(4rem,9.7vw,8.75rem);
+  margin:.23em 0 .38em;
+  line-height:1.08;
+}
+:root[data-invite-theme=lotus] .wedding-poster h1 i { color:var(--petal) }
+:root[data-invite-theme=lotus] .wedding-roadmap {
+  border-color:var(--petal-rule);
+  max-width:56rem;
+  margin-inline:auto;
+}
+:root[data-invite-theme=lotus] .wedding-roadmap a {
+  font:500 clamp(1.14rem,1.6vw,1.37rem)/1.28 var(--font-serif);
+  min-height:52px;
+  gap:.3rem;
+  text-wrap:balance;
+}
+:root[data-invite-theme=lotus] .wedding-roadmap span {
+  color:var(--petal);
+  font:700 .9rem/1.4 var(--font-sans);
+  letter-spacing:.035em;
+}
+:root[data-invite-theme=lotus] .wedding-roadmap a:is(:hover,:focus-visible) {
+  background:#fffaf3a6;
+}
+:root[data-invite-theme=lotus] .poster-rsvp {
+  background:var(--ink);
+  color:var(--paper);
+  font-size:1rem;
+  letter-spacing:.09em;
+  padding-inline:2.7rem;
+  margin:1.85rem 0 0;
+  box-shadow:0 3px 12px #13294622;
+}
+:root[data-invite-theme=lotus] .poster-rsvp:hover { background:#234468 }
+@media(max-width:760px) {
+  :root[data-invite-theme=lotus] .wedding-poster {
+    padding-top:clamp(1.8rem,5svh,3rem);
+  }
+  :root[data-invite-theme=lotus] .theme-picker + .wedding-poster { padding-top:5.5rem }
+  :root[data-invite-theme=lotus] .wedding-poster .wedding-date {
+    font-size:clamp(.78rem,3.44vw,.93rem);
+    letter-spacing:.12em;
+  }
+  :root[data-invite-theme=lotus] .wedding-poster h1 {
+    font-size:clamp(3.3rem,15vw,5rem);
+    margin:1.1rem 0 1.45rem;
+  }
+  :root[data-invite-theme=lotus] .wedding-poster h1 i {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.38em;
+    margin:.06em auto;
+  }
+  :root[data-invite-theme=lotus] .wedding-poster h1 i::before,
+  :root[data-invite-theme=lotus] .wedding-poster h1 i::after {
+    content:"";
+    width:1.12em;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--petal));
+  }
+  :root[data-invite-theme=lotus] .wedding-poster h1 i::after { transform:scaleX(-1) }
+  :root[data-invite-theme=lotus] .wedding-roadmap a {
+    grid-template-columns:clamp(4.25rem,19vw,4.75rem) 1fr .55rem;
+    font-size:clamp(1rem,4.65vw,1.25rem);
+    border-color:#10294e29;
+    padding-inline:.18rem;
+  }
+  :root[data-invite-theme=lotus] .wedding-roadmap a::after {
+    content:"";
+    width:.4rem;
+    height:.4rem;
+    border:solid var(--petal);
+    border-width:0 1px 1px 0;
+    transform:rotate(45deg);
+  }
+  :root[data-invite-theme=lotus] .poster-rsvp { margin-top:1.4rem }
+}
+/* Reserve the bottom of each card for the painting below the details. */
+.event-grid { grid-auto-rows:1fr }
+.event-grid .wedding-event[data-lettering] {
+  aspect-ratio:auto;
+  align-self:stretch;
+  --caption:#79364e;
+  --rule:#a8687a;
+  --letter-shadow:none;
+  color:var(--ink);
+  background:#eeefeb var(--card-art) center bottom / cover no-repeat;
+  outline-color:#80395255;
+}
+.event-grid .wedding-event[data-card=tide] {
+  background:linear-gradient(#faf8f5,#fff5eb);
+}
+.event-grid .wedding-event[data-card=mist] {
+  background:linear-gradient(#faf8f5,#e3e7ef);
+}
+.event-grid .wedding-event:is([data-card=tide],[data-card=mist])::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  z-index:-2;
+  pointer-events:none;
+  border-radius:inherit;
+}
+.event-grid .wedding-event[data-card=tide]::after {
+  height:63cqw;
+  background:var(--card-art) center bottom / cover no-repeat;
+  mask-image:linear-gradient(transparent, #000 20%);
+}
+.event-grid .wedding-event[data-card=mist]::after {
+  height:75cqw;
+  background:var(--card-art) center 59% / cover no-repeat;
+  mask-image:linear-gradient(transparent, #000 62%);
+}
+.event-grid .wedding-event[data-lettering] .wedding-event-copy {
+  margin-bottom:43cqw;
+}
+.event-grid .wedding-event[data-lettering] .wedding-event-copy > a {
+  color:var(--paper);
+  background:var(--ink);
+}
+.event-grid .wedding-event[data-lettering] .wedding-event-copy > a:hover { background:#264971 }
+.event-grid .wedding-event[data-lettering] dl { margin-bottom:1rem }
+.event-grid .wedding-event[data-lettering] .directions-pending { color:var(--ink) }
+@media(max-width:649px) {
+  .event-grid .wedding-muhurtham[data-lettering] dl {
+    gap:clamp(.5rem,2.5cqw,.75rem);
+    margin-bottom:.75rem;
+  }
+}
+
+/* Use the event grid's outer width and gutters at each breakpoint. */
+.wedding-invitation {
+  --events-width:1380px;
+  --events-gutter:clamp(.8rem,2vw,2rem);
+}
+@media(max-width:959px) { .wedding-invitation { --events-width:54rem } }
+@media(max-width:649px) { .wedding-invitation { --events-width:30rem } }
+.wedding-invitation .event-grid {
+  max-width:var(--events-width);
+  padding-inline:var(--events-gutter);
+}
+.wedding-invitation #city {
+  padding-block:clamp(1.35rem,3svh,2.25rem);
+  padding-inline:calc(max(0px, (100% - var(--events-width)) / 2) + var(--events-gutter));
+}
+.wedding-invitation #city h2 { margin-block:0 .45rem }
+#guestbook a.reply-submit { margin-top:1rem }
+
+/* Keep the original invitation blue on the two response sections. */
+:root[data-invite-theme=lotus] .wedding-invitation :is(#rsvp,#guestbook) {
+  background:var(--blue-paper);
+  color:var(--paper);
+  border:0;
+}
+:root[data-invite-theme=lotus] :is(#rsvp,#guestbook) :is(.wedding-date,.reply-link,.advice-heading button) {
+  color:var(--paper);
+}
+:root[data-invite-theme=lotus] :is(#rsvp,#guestbook) .reply-caption { color:#e0e9f6 }
+:root[data-invite-theme=lotus] .guest-reply .reply-options label {
+  background:transparent;
+  border-color:#bdccdf;
+}
+:root[data-invite-theme=lotus] .guest-reply .reply-options label:has(:checked),
+:root[data-invite-theme=lotus] .guest-reply .reply-submit {
+  background:var(--paper);
+  color:var(--ink);
+  border-color:var(--paper);
+}
+:root[data-invite-theme=lotus] .guest-reply .reply-submit:is([href],:enabled):hover {
+  background:var(--paper-hover);
+}
+:root[data-invite-theme=lotus] .guest-reply textarea::placeholder { color:#52647c; opacity:1 }

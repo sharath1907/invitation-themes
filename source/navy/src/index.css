@@ -1,0 +1,241 @@
+@import "tailwindcss" source(".");
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/lora/wght-italic.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Lora Variable', Georgia, serif;
+    --font-serif: 'Lora Variable', Georgia, serif;
+    --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --color-ivory: #FBF8F2;
+    --color-ivory-deep: #F4EFE6;
+    --color-forest: #2A2620;
+    --color-forest-deep: #1F1A12;
+    --color-green: #8C6A2C;
+    --color-moss: #6B6355;
+    --color-gold: #C5A059;
+    --color-gold-deep: #9E782F;
+    --color-gold-bright: #D4AF37;
+    --color-line: #E3DCCF;
+    --color-oxblood: #2B0E12;
+    --color-brass: #E4B869;
+    --color-henna: #D47A47;
+    --color-leaf: #142419;
+    --color-amber: #E8A348;
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: #FBF8F2;
+    --foreground: #2A2620;
+    --card: #FFFFFF;
+    --card-foreground: #2A2620;
+    --popover: #FFFFFF;
+    --popover-foreground: #2A2620;
+    --primary: #8C6A2C;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F5EFE3;
+    --secondary-foreground: #2A2620;
+    --muted: #F5EFE3;
+    --muted-foreground: #6B6355;
+    --accent: #F5EFE3;
+    --accent-foreground: #2A2620;
+    --destructive: #9E2A2B;
+    --border: #E3DCCF;
+    --input: #E3DCCF;
+    --ring: #C5A059;
+    --chart-1: #C5A059;
+    --chart-2: #1F4E38;
+    --chart-3: #D47A47;
+    --chart-4: #2B0E12;
+    --chart-5: #E8A348;
+    --radius: 0.5rem;
+    --sidebar: #FBF8F2;
+    --sidebar-foreground: #1C241E;
+    --sidebar-primary: #1F4E38;
+    --sidebar-primary-foreground: #FBF8F2;
+    --sidebar-accent: #F4EFE6;
+    --sidebar-accent-foreground: #1C241E;
+    --sidebar-border: #E3DCCF;
+    --sidebar-ring: #C5A059;
+}
+
+.dark {
+    --background: #0F1612;
+    --foreground: #F2F5F3;
+    --card: #18221C;
+    --card-foreground: #F2F5F3;
+    --popover: #18221C;
+    --popover-foreground: #F2F5F3;
+    --primary: #D4AF37;
+    --primary-foreground: #0F1612;
+    --secondary: #25332B;
+    --secondary-foreground: #F2F5F3;
+    --muted: #25332B;
+    --muted-foreground: #8FA095;
+    --accent: #25332B;
+    --accent-foreground: #F2F5F3;
+    --destructive: #E06C6D;
+    --border: #25332B;
+    --input: #2E3F35;
+    --ring: #D4AF37;
+    --chart-1: #D4AF37;
+    --chart-2: #34D399;
+    --chart-3: #FBBF24;
+    --chart-4: #E06C6D;
+    --chart-5: #8FA095;
+    --sidebar: #0F1612;
+    --sidebar-foreground: #F2F5F3;
+    --sidebar-primary: #D4AF37;
+    --sidebar-primary-foreground: #0F1612;
+    --sidebar-accent: #25332B;
+    --sidebar-accent-foreground: #F2F5F3;
+    --sidebar-border: #25332B;
+    --sidebar-ring: #D4AF37;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    }
+}
+
+/* ---------- The Courtyard: motion + ornament ---------- */
+
+/* Fine kasavu double rule: gold line, gap, thinner gold line */
+.kasavu-rule {
+  height: 5px;
+  background:
+    linear-gradient(var(--color-gold), var(--color-gold)) top / 100% 1.5px no-repeat,
+    linear-gradient(var(--color-gold), var(--color-gold)) bottom / 100% 0.75px no-repeat;
+}
+.kasavu-edge {
+  box-shadow: inset 0 -1.5px 0 var(--color-gold), inset 0 -4px 0 transparent, inset 0 -4.75px 0 var(--color-gold);
+}
+
+@keyframes draw-border {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.gold-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-border 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.gold-draw-late { animation-delay: 0.35s; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-1 { animation-delay: 0.08s; }
+.fade-up-2 { animation-delay: 0.16s; }
+.fade-up-3 { animation-delay: 0.24s; }
+
+@keyframes slow-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.hero-zoom { animation: slow-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.gold-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(243, 227, 182, 0.35) 50%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  background-position: -100% 0;
+  animation: shimmer 1.4s ease-in-out 1.5s 1 forwards;
+}
+@keyframes shimmer {
+  0% { background-position: -100% 0; }
+  100% { background-position: 250% 0; }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar { animation: wave 0.9s ease-in-out infinite; transform-origin: center; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+.tap { transition: transform 120ms ease-out, background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease; }
+.tap:active { transform: scale(0.98); }
+
+.henna-texture {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(212, 122, 71, 0.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(212, 122, 71, 0.1) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 40% 80%, rgba(212, 122, 71, 0.12) 0 1px, transparent 2px);
+  background-size: 38px 38px, 52px 52px, 29px 29px;
+}
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.06'/></svg>");
+}
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-draw { animation: none; stroke-dashoffset: 0; }
+  .fade-up, .hero-zoom, .gold-shimmer, .wave-bar, .live-dot { animation: none !important; }
+  .tap:active { transform: none; }
+}
