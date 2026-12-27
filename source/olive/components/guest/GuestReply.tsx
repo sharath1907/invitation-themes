@@ -73,15 +73,13 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   // Retry the same response even if the browser blocks local storage.
   const replyId = useRef<string | null>(null);
   const [question, setQuestion] = useState(() => kind === "advice" ? drawAdviceQuestion() : "");
-  // Only keep a tab-local draft when the guest takes the detour to RSVP.
+  // Keep unsent notes in this tab until cleared or successfully saved.
   const draftKey = "olive-preview-advice-draft:" + guest;
   const [answer, setAnswer] = useState(() => {
     if (!advice) return "";
     try { return sessionStorage.getItem(draftKey) ?? ""; } catch { return ""; }
   });
-  const keepingDraft = useRef(!!answer);
   function rememberDraft(value: string) {
-    keepingDraft.current = !!value;
     try {
       if (value) sessionStorage.setItem(draftKey, value);
       else sessionStorage.removeItem(draftKey);
@@ -93,7 +91,11 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   const [choice, setChoice] = useState(() => rsvp ? readAttendance(guest) : null);
   const attendance = choice?.attendance;
   const count = choice?.count ?? "1";
-  const [status, setStatus] = useState<"idle" | "pending" | "saved" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "pending" | "saved" | "error" | "needsName">("idle");
+  useEffect(() => {
+    if (advice && rsvpName) setStatus(current => current === "needsName" ? "idle" : current);
+  }, [advice, rsvpName]);
+
   const attending = attendance === "yes";
   const pending = status === "pending";
 
@@ -115,6 +117,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pagesPreview) { setStatus("error"); return; }
+    if (advice && !name.trim()) { setStatus("needsName"); return; }
     if (pending || !name.trim() || (rsvp ? !attendance : !answer.trim())) return;
     setStatus("pending");
     try {
@@ -128,7 +131,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
         body: JSON.stringify(body), signal: AbortSignal.timeout(15000),
       });
       if (!result.ok || (await result.json()).saved !== true) throw new Error("Save failed");
-      if (advice && keepingDraft.current) rememberDraft("");
+      if (advice) rememberDraft("");
       if (rsvp) {
         onRsvpSaved?.(body.name);
         try {
@@ -182,7 +185,8 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
                     <textarea required rows={3} maxLength={1500} value={answer}
                       placeholder="Your note…" onChange={e => {
                         setAnswer(e.target.value);
-                        if (keepingDraft.current) rememberDraft(e.target.value);
+                        rememberDraft(e.target.value);
+                        if (status === "error" || status === "needsName") setStatus("idle");
                       }} />
                   </label>
                   {remaining < 100 && <p className="reply-caption" aria-live="polite">
@@ -211,19 +215,22 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
                   )}
                 </div>
               )}
-              {advice && !name ? (
-                <a className="reply-submit" href="#rsvp" onClick={() => rememberDraft(answer)}>
-                  Go to RSVP <ArrowRight size={18} aria-hidden="true" />
-                </a>
-              ) : (
+              {(!advice || answer.trim().length > 0) && (
                 <>
-                  <button className="reply-submit" disabled={pending || !name.trim() || (!rsvp && !answer.trim())}>
-                    {pending ? "Saving…" : rsvp ? "Send RSVP" : "Send note"} <ArrowRight size={18} aria-hidden="true" />
+                  <button type="submit" className="reply-submit"
+                    disabled={pending || (!advice && (!name.trim() || (!rsvp && !answer.trim())))}>
+                    {pending ? "Saving…" : rsvp ? "Send RSVP" : advice ? "Submit" : "Send note"} <ArrowRight size={18} aria-hidden="true" />
                   </button>
-                  {!rsvp && <p className="reply-caption">Sending again on this browser updates your note.</p>}
+                  {!rsvp && !pagesPreview && name && <p className="reply-caption">Sending again on this browser updates your note.</p>}
                 </>
               )}
-              {status === "error" && <p role="alert">{pagesPreview ? "Nothing was sent. Submissions are unavailable in this preview." : "We couldn’t confirm your reply. Please try again."}</p>}
+              {(status === "error" || status === "needsName") && (
+                <p role="alert">
+                  {pagesPreview ? "Nothing was sent. Submissions are unavailable in this preview."
+                    : status === "needsName" ? "Please complete your RSVP above to sign your note."
+                    : "We couldn’t confirm your reply. Please try again."}
+                </p>
+              )}
             </>
           )}
         </fieldset>
