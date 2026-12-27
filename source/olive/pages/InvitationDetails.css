@@ -199,9 +199,9 @@
   font-size:.9375rem;
   line-height:1.35;
 }
-#rsvp .reply-fields label { flex:3 1 9.5rem; font-weight:550 }
+:is(#rsvp, #guestbook) .reply-fields label { flex:3 1 9.5rem; font-weight:550 }
 #rsvp .reply-fields .guest-count { flex:1 1 8.75rem }
-#rsvp .reply-fields input {
+:is(#rsvp, #guestbook) .reply-fields input {
   display:block;
   min-height:44px;
   margin-top:.32rem;

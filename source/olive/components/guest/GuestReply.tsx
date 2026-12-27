@@ -67,9 +67,20 @@ type ReplyProps = {
 
 export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyProps) {
   const rsvp = kind === "rsvp";
-  const [draftName, setDraftName] = useState<string | null>(null);
+  const nameKey = "olive-preview-name-draft:" + kind + ":" + guest;
+  const [draftName, setDraftName] = useState<string | null>(() => {
+    try { return sessionStorage.getItem(nameKey); } catch { return null; }
+  });
+  function editName(value: string | null) {
+    setDraftName(value);
+    try {
+      if (value === null) sessionStorage.removeItem(nameKey);
+      else sessionStorage.setItem(nameKey, value);
+    } catch { /* Keep the in-memory edit when storage is unavailable. */ }
+  }
   const advice = kind === "advice";
-  const name = advice ? rsvpName : draftName ?? (rsvp ? rsvpName || guest : rsvpName);
+  const name = draftName ?? (rsvpName || guest);
+  const useSignature = advice && !!rsvpName && draftName === null;
   // Retry the same response even if the browser blocks local storage.
   const replyId = useRef<string | null>(null);
   const [question, setQuestion] = useState(() => kind === "advice" ? drawAdviceQuestion() : "");
@@ -91,11 +102,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   const [choice, setChoice] = useState(() => rsvp ? readAttendance(guest) : null);
   const attendance = choice?.attendance;
   const count = choice?.count ?? "1";
-  const [status, setStatus] = useState<"idle" | "pending" | "saved" | "error" | "needsName">("idle");
-  useEffect(() => {
-    if (advice && rsvpName) setStatus(current => current === "needsName" ? "idle" : current);
-  }, [advice, rsvpName]);
-
+  const [status, setStatus] = useState<"idle" | "pending" | "saved" | "error">("idle");
   const attending = attendance === "yes";
   const pending = status === "pending";
 
@@ -117,7 +124,6 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pagesPreview) { setStatus("error"); return; }
-    if (advice && !name.trim()) { setStatus("needsName"); return; }
     if (pending || !name.trim() || (rsvp ? !attendance : !answer.trim())) return;
     setStatus("pending");
     try {
@@ -141,6 +147,8 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
           // The confirmed name is still available on this page without storage.
         }
       }
+      try { sessionStorage.removeItem(nameKey); } catch { /* No storage. */ }
+      if (rsvp) setDraftName(null);
       setSavedName(body.name);
       setStatus("saved");
     } catch {
@@ -186,7 +194,8 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
                       placeholder="Your note…" onChange={e => {
                         setAnswer(e.target.value);
                         rememberDraft(e.target.value);
-                        if (status === "error" || status === "needsName") setStatus("idle");
+                        if (!e.target.value && advice) editName(null);
+                        if (status === "error") setStatus("idle");
                       }} />
                   </label>
                   {remaining < 100 && <p className="reply-caption" aria-live="polite">
@@ -199,13 +208,13 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
                     onChange={(e) => setAnswer(e.target.value)} />
                 </label>
               )}
-              {advice && name && (
+              {useSignature && (
                 <p className="advice-signature" aria-live="polite">From <strong>{name}</strong></p>
               )}
-              {!advice && (
+              {(!advice || (!useSignature && !!answer.trim())) && (
                 <div className="reply-fields">
                   <label>Your name<input required autoComplete="name" maxLength={80} value={name}
-                    onChange={(e) => setDraftName(e.target.value)} /></label>
+                    onChange={(e) => editName(e.target.value)} /></label>
                   {rsvp && attending && (
                     <label className="guest-count">
                       <span>Number of guests</span>
@@ -218,16 +227,15 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
               {(!advice || answer.trim().length > 0) && (
                 <>
                   <button type="submit" className="reply-submit"
-                    disabled={pending || (!advice && (!name.trim() || (!rsvp && !answer.trim())))}>
+                    disabled={pending || !name.trim() || (!rsvp && !answer.trim())}>
                     {pending ? "Saving…" : rsvp ? "Send RSVP" : advice ? "Submit" : "Send note"} <ArrowRight size={18} aria-hidden="true" />
                   </button>
                   {!rsvp && !pagesPreview && name && <p className="reply-caption">Sending again on this browser updates your note.</p>}
                 </>
               )}
-              {(status === "error" || status === "needsName") && (
+              {status === "error" && (
                 <p role="alert">
                   {pagesPreview ? "Nothing was sent. Submissions are unavailable in this preview."
-                    : status === "needsName" ? "Please complete your RSVP above to sign your note."
                     : "We couldn’t confirm your reply. Please try again."}
                 </p>
               )}

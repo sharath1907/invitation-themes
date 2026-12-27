@@ -20,8 +20,11 @@ const events = [
 ] as const;
 
 export default function WeddingInvitation({ editing = false }: { editing?: boolean }) {
-  const { hash } = useLocation();
-  const recipient = new URLSearchParams(hash.slice(1)).get("for")?.trim().slice(0, 80);
+  const { hash, search } = useLocation();
+  // URLSearchParams decodes percent escapes and + exactly once.
+  const recipient = (new URLSearchParams(search).get("name")?.trim() ||
+    new URLSearchParams(hash.slice(1)).get("for")?.trim() || undefined)
+    ?.replace(/[\r\n]/g, "").slice(0, 80);
   const [guest, setGuest] = useState<string>(() => recipient ?? window.history.state?.inviteGuest ?? "");
   // Section anchors replace #for= in the URL. Keep the invitation scoped to
   // this history entry on reload, without carrying it into unrelated links.
