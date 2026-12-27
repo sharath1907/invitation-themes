@@ -1,0 +1,91 @@
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/josefin-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/josefin-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/josefin-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/josefin-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/josefin-1.ttf) format('truetype');
+}
+html,body,#root,#root * {font-family:"Josefin Sans",sans-serif!important}
+#root .wedding-invitation :is(h1,h2){
+ font-family:"Josefin Sans",serif; font-weight:500; letter-spacing:-.025em;
+}
+#root .wedding-invitation h1 {font-style:italic;font-weight:400;letter-spacing:-.04em}
+#root .wedding-invitation :is(h1,h2) span,#root #city #bangalore-title {
+ mask:none; text-indent:0; overflow:visible; background:none; white-space:normal;
+ width:auto; height:auto; max-width:none; aspect-ratio:auto;
+}
+#root .wedding-invitation h1 span {display:inline;vertical-align:baseline}
+#root .event-grid h2 {min-height:2em;line-height:1;text-wrap:balance}
+#root .wedding-invitation :is(#guestbook,#rsvp) h2 {color:#fff9eb}
+#root .wedding-invitation #city #bangalore-title {text-align:center}
+
+/* Keep Gallery independent of system appearance and inherited panel colours. */
+:root { color-scheme:light; color-scheme:only light }
+#root .event-grid .wedding-event[data-lettering],
+#root .event-grid .wedding-event[data-lettering] .wedding-event-copy {
+  background:#fcfaf4;
+  color:#0d140a;
+}
+#root .event-grid .wedding-event-copy {align-self:stretch;border-radius:0}
+#root .event-grid .wedding-event-copy > a {
+  background:#0d140a;
+  color:#faf9f6;
+}
+#root .event-grid .wedding-event-copy > a:hover {background:#202a18}
+
+/* Responsive role scale. Hero names retain their display sizing. */
+.wedding-invitation {
+ --section-size:clamp(1.875rem,3.45vw,2.85rem);
+ --event-size:clamp(1.7rem,2.65vw,2.4rem);
+ --topic-size:clamp(1.3rem,2vw,1.65rem);
+ --body-size:clamp(1rem,1.2vw,1.125rem);
+ --control-size:1rem;
+ --label-size:.9375rem;
+ --caption-size:clamp(.75rem,1vw,.8125rem);
+}
+#root .wedding-invitation :is(.guest-reply,.wedding-city) h2 {font-size:var(--section-size)}
+#root .event-grid .wedding-event h2 {font-size:var(--event-size)}
+#root #city-picks h3 {font-size:var(--topic-size)}
+#root .event-grid .wedding-event dl div dd,
+#root .wedding-invitation :is(.wedding-city>p,.advice-example,.advice-signature,.reply-question,.city-copy strong,.directions-pending) {font-size:var(--body-size)}
+#root .wedding-invitation :is(.poster-rsvp,.reply-submit,.reply-link,.advice-heading button,.city-actions button,.wedding-event-copy>a,input:not([type=radio]),textarea) {font-size:var(--control-size)}
+#root .guest-reply :is(.reply-fields,.reply-options) label,
+#root .city-drawing button span {font-size:var(--label-size)}
+#root .wedding-invitation :is(.wedding-date,.wedding-event dl dt,.reply-caption) {font-size:var(--caption-size)}
+@media(max-width:649px){
+ .wedding-invitation {--event-size:clamp(1.7rem,7.4vw,1.85rem)}
+ #root .city-drawing button span {font-size:var(--caption-size)}
+}
+#root .wedding-poster h1 > span {
+  font-style:normal;
+  font-size:1.08em;
+  line-height:0;
+}

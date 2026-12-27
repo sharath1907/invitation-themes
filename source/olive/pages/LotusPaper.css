@@ -1,0 +1,299 @@
+/* Shared paper layout for the two botanical backgrounds. */
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) {
+  --petal: #873e53;
+  --petal-rule: #873e535e;
+}
+/* Size the original print against each section so even a tall stack of
+   events shows only the paper in its upper two thirds. The 1308:736
+   ratio also keeps the print wide enough to avoid seams on desktop. */
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) #root::before,
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster::before { content:none }
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-invitation {
+  background:var(--lotus-paper);
+  overflow-x:clip;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .event-grid {
+  position:relative;
+  isolation:isolate;
+  padding-top:clamp(1.6rem,3vw,2.75rem);
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .event-grid::before {
+  content:"";
+  position:absolute;
+  inset:0 calc(50% - 50vw);
+  z-index:-1;
+  pointer-events:none;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) :is(.wedding-poster,.wedding-city),
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .event-grid::before {
+  background:var(--lotus-paper) var(--invite-art) center top / auto max(150%,100rem,178vw) no-repeat;
+  color:var(--ink);
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster {
+  text-shadow:none;
+  min-height:0;
+  padding-block:clamp(2.5rem,6svh,4.5rem) 0;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .city-postcard button { box-shadow:inset 0 0 0 1px #666f54 }
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-city h2 i { color:inherit }
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster .wedding-date {
+  color:var(--petal);
+  font-size:clamp(.84rem,1.15vw,1rem);
+  letter-spacing:.15em;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 {
+  font-size:clamp(4rem,9.7vw,8.75rem);
+  margin:.23em 0 .38em;
+  line-height:1.08;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 i { color:var(--petal) }
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap {
+  border-color:var(--petal-rule);
+  max-width:56rem;
+  margin-inline:auto;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap a {
+  font:500 clamp(1.14rem,1.6vw,1.37rem)/1.28 var(--font-serif);
+  min-height:52px;
+  gap:.3rem;
+  text-wrap:balance;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap span {
+  color:var(--petal);
+  font:700 .9rem/1.4 var(--font-sans);
+  letter-spacing:.035em;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap a:is(:hover,:focus-visible) {
+  background:#fffaf3a6;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .poster-rsvp {
+  background:var(--ink);
+  color:var(--paper);
+  font-size:1rem;
+  letter-spacing:.09em;
+  padding-inline:2.7rem;
+  margin:1.85rem 0 0;
+  box-shadow:0 3px 12px #0d140a22;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .poster-rsvp:hover { background:#202a18 }
+@media(max-width:760px) {
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster {
+    padding-top:clamp(1.8rem,5svh,3rem);
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .theme-picker + .wedding-poster { padding-top:5.5rem }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster .wedding-date {
+    font-size:clamp(.78rem,3.44vw,.93rem);
+    letter-spacing:.12em;
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 {
+    font-size:clamp(3.3rem,15vw,5rem);
+    margin:1.1rem 0 1.45rem;
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 i {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.38em;
+    margin:.06em auto;
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 i::before,
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 i::after {
+    content:"";
+    width:1.12em;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--petal));
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-poster h1 i::after { transform:scaleX(-1) }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap a {
+    grid-template-columns:clamp(4.25rem,19vw,4.75rem) 1fr .55rem;
+    font-size:clamp(1rem,4.65vw,1.25rem);
+    border-color:#0d140a29;
+    padding-inline:.18rem;
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-roadmap a::after {
+    content:"";
+    width:.4rem;
+    height:.4rem;
+    border:solid var(--petal);
+    border-width:0 1px 1px 0;
+    transform:rotate(45deg);
+  }
+  :root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .poster-rsvp { margin-top:1.4rem }
+}
+/* Gallery: matching flexible rows let long details grow both halves equally. */
+.event-grid { grid-auto-rows:1fr }
+.event-grid .wedding-event[data-lettering] {
+  aspect-ratio:auto;
+  align-self:stretch;
+  grid-template-rows:1fr 1fr;
+  overflow:hidden;
+  --caption:#79364e;
+  --rule:#a8687a;
+  --letter-shadow:none;
+  color:var(--ink);
+  background:#fcfaf4;
+  outline-color:#80395255;
+}
+.event-grid .wedding-event[data-lettering]::before {
+  position:static;
+  grid-row:1;
+  place-self:stretch;
+  background:var(--card-art) center var(--crop,62%) / cover no-repeat;
+  box-shadow:none;
+  border-radius:0;
+}
+#sangeet { --crop:42% }
+#mehendi { --crop:57% }
+.event-grid .wedding-event[data-lettering] .wedding-event-copy {
+  grid-row:2;
+  min-height:max(289px,78.5cqw);
+  width:100%;
+  margin:0;
+  padding:12px 3cqw;
+  align-content:center;
+  grid-template-rows:repeat(4,auto);
+}
+.event-grid .wedding-event[data-lettering] .wedding-event-copy > a {
+  color:var(--paper);
+  background:var(--ink);
+}
+.event-grid .wedding-event[data-lettering] .wedding-event-copy > a:hover { background:#202a18 }
+/* Use the event grid's outer width and gutters at each breakpoint. */
+.wedding-invitation {
+  --events-width:1380px;
+  --events-gutter:clamp(.8rem,2vw,2rem);
+}
+@media(max-width:959px) { .wedding-invitation { --events-width:54rem } }
+@media(max-width:649px) { .wedding-invitation { --events-width:30rem } }
+.wedding-invitation .event-grid {
+  max-width:var(--events-width);
+  padding-inline:var(--events-gutter);
+}
+.wedding-invitation #city {
+  padding-block:clamp(1.35rem,3svh,2.25rem);
+  padding-inline:calc(max(0px, (100% - var(--events-width)) / 2) + var(--events-gutter));
+}
+.wedding-invitation #city h2 { margin-block:0 .45rem }
+#guestbook a.reply-submit { margin-top:1rem }
+
+/* Use the foliage gradient on the two response sections. */
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .wedding-invitation :is(#rsvp,#guestbook) {
+  background:var(--blue-paper);
+  color:var(--paper);
+  border:0;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) :is(#rsvp,#guestbook) :is(.wedding-date,.reply-link,.advice-heading button) {
+  color:var(--paper);
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) :is(#rsvp,#guestbook) .reply-caption { color:#e4e7cc }
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .guest-reply .reply-options label {
+  background:transparent;
+  border-color:#bfc6a7;
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .guest-reply .reply-options label:has(:checked),
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .guest-reply .reply-submit {
+  background:var(--paper);
+  color:var(--ink);
+  border-color:var(--paper);
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .guest-reply .reply-submit:is([href],:enabled):hover {
+  background:var(--paper-hover);
+}
+:root:is([data-invite-theme=lotus],[data-invite-theme=ivory],[data-invite-theme=hydrangea]) .guest-reply textarea::placeholder { color:#444c35; opacity:1 }
+
+/* Carry the hydrangea painting continuously from the names into the cards. */
+:root[data-invite-theme=hydrangea] .wedding-invitation {
+  background:
+    linear-gradient(transparent 70%,var(--lotus-paper)) top / 100% 177.58vw no-repeat,
+    var(--lotus-paper) var(--invite-art) top center / 100% auto no-repeat;
+}
+:root[data-invite-theme=hydrangea] .event-grid::before { content:none }
+:root[data-invite-theme=hydrangea] .wedding-poster {
+  background:radial-gradient(ellipse 53% 61% at 50% 37%,#fff9ebed 18%,#fff8e8c9 56%,transparent);
+}
+:root[data-invite-theme=hydrangea] .wedding-city {
+  background:linear-gradient(#fff8e8bf,#fff8e892),var(--lotus-paper) var(--invite-art) center / cover no-repeat;
+}
+@media (max-width:760px) {
+  :root[data-invite-theme=hydrangea] .wedding-poster {
+    background:radial-gradient(ellipse 62% 58% at 50% 41%,#fff9ebed 25%,#fff8e8ba 64%,transparent);
+  }
+}
+#guestbook .advice-example { margin-block:0 }
+
+/* Keep the paper grain at its native scale across the open sections. */
+:root[data-invite-theme=ivory] :is(.wedding-invitation,.wedding-city) {
+  background:var(--lotus-paper) var(--invite-art) center top repeat;
+}
+:root[data-invite-theme=ivory] .wedding-poster { background:transparent }
+:root[data-invite-theme=ivory] .event-grid::before { content:none }
+
+.wedding-invitation :is(#rsvp,#guestbook) :focus-visible { outline-color:var(--paper) }
+
+
+@media screen and (forced-colors:none) {
+  @supports (mask-image: url("")) {
+    #city #bangalore-title {
+      width:min(100%, 11.1em);
+      aspect-ratio:2326 / 410;
+      margin-inline:auto;
+      overflow:hidden;
+      white-space:nowrap;
+      text-indent:110%;
+      background:currentColor;
+      mask:none center / contain no-repeat;
+    }
+  }
+}
+
+.wedding-invitation {
+  --font-heading:var(--font-sans);
+  --font-serif:var(--font-sans);
+  --font-mono:var(--font-sans);
+}
+@media screen and (forced-colors:none) {
+  @supports (mask-image: url("")) {
+    .wedding-poster h1 > span:first-child { --print:none; width:3em }
+    .wedding-poster h1 > span:last-child { --print:none; width:3.45em }
+    .wedding-poster h1 i span { --print:none; width:.6em }
+    #sangeet-title span { --print:none }
+    #mehendi-title span { --print:none }
+    #muhurtham-title span { --print:none }
+    #rsvp h2 span { --print:none; max-width:9em }
+    #guestbook h2 span { --print:none; max-width:5.2em }
+    .wedding-poster h1 span, .wedding-event h2 span, .guest-reply h2 span {
+      display:block;
+      overflow:hidden;
+      white-space:nowrap;
+      text-indent:110%;
+      background:currentColor;
+      mask:var(--print) center / contain no-repeat;
+      width:100%;
+      height:2.18em;
+      margin-inline:auto;
+    }
+    .wedding-event h2 { grid-template-columns:minmax(0,1fr); width:100% }
+    .wedding-poster h1 span { display:inline-block; vertical-align:middle; height:1.35em }
+    .wedding-poster h1 i span { height:.78em; margin:0 }
+    @media(max-width:760px) {
+      .wedding-poster h1 span { height:1.62em }
+    }
+  }
+}
+
+.event-grid .wedding-event[data-lettering] h2 {min-height:0;margin:2px 0 6px}
+.event-grid .wedding-event h2 span {height:2em}
+.event-grid .wedding-event h2::after,.event-grid .wedding-event dl::before {display:none}
+.event-grid .wedding-event[data-lettering] dl {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px 0;
+  padding:0;
+  margin:0 0 10px;
+}
+.event-grid dl div:last-child,.event-grid dl div:first-child:nth-last-child(2) {grid-column:1/-1}
+.event-grid #reception {border-left:1px solid #91876e7a}
+.event-grid .wedding-event[data-lettering] dl dt {font-size:clamp(11px,3.2cqw,13px)}
+.event-grid .wedding-event[data-lettering] dl div dd {font-size:clamp(14px,4.42cqw,18px);margin-top:2px}
+.event-grid .wedding-event[data-lettering] .directions-pending {color:#152311}
+@media(max-width:350px){.event-grid .wedding-event[data-lettering] dl div:last-child dd {font-size:15px}}
