@@ -1,8 +1,10 @@
-const pagesPreview = import.meta.env.MODE !== "backend";
+import { sendToSheet, sheetUrl } from "./sheetReply";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, ArrowRight, Shuffle } from "lucide-react";
 
 import { drawAdviceQuestion } from "./adviceExamples";
+
+const pagesPreview = !sheetUrl;
 
 const questions = {
   coffee: "Where would you take us for coffee in Bangalore, and why?",
@@ -104,6 +106,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
   const count = choice?.count ?? "1";
   const [status, setStatus] = useState<"idle" | "pending" | "saved" | "error">("idle");
   const attending = attendance === "yes";
+  const [errorMessage, setErrorMessage] = useState("");
   const pending = status === "pending";
 
   useEffect(() => {
@@ -125,6 +128,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
     event.preventDefault();
     if (pagesPreview) { setStatus("error"); return; }
     if (pending || !name.trim() || (rsvp ? !attendance : !answer.trim())) return;
+    setErrorMessage("");
     setStatus("pending");
     try {
       replyId.current ??= responseId(kind, guest);
@@ -132,11 +136,12 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
         id: replyId.current, name: name.trim(),
         ...(rsvp ? { attending, guests: attending ? Number(count) : 0 } : { prompt: kind, answer: answer.trim() }),
       };
-      const result = await fetch("/api/weekend/responses", {
-        method: "PUT", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body), signal: AbortSignal.timeout(15000),
-      });
-      if (!result.ok || (await result.json()).saved !== true) throw new Error("Save failed");
+      const problem = await sendToSheet(body);
+      if (problem) {
+        setErrorMessage(problem);
+        setStatus("error");
+        return;
+      }
       if (advice) rememberDraft("");
       if (rsvp) {
         onRsvpSaved?.(body.name);
@@ -152,6 +157,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
       setSavedName(body.name);
       setStatus("saved");
     } catch {
+      setErrorMessage("We couldn’t confirm whether your reply was saved. Please retry in this tab.");
       setStatus("error");
     }
   }
@@ -160,7 +166,7 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
     <section tabIndex={-1} id={rsvp ? "rsvp" : kind === "advice" ? "guestbook" : kind} className="guest-reply">
       {(rsvp || kind === "advice") && <div>
         {rsvp && <p className="wedding-date">RSVP · 16–18 April</p>}
-        <h2><span>{rsvp ? "We’d love to see you there" : "Marriage 101"}</span></h2>
+        <h2><span>{rsvp ? "We’d love to celebrate with you." : "Marriage 101"}</span></h2>
       </div>}
       <form onSubmit={submit}>
         {pagesPreview && <p className="reply-caption">Preview only. RSVP and note submissions are unavailable.</p>}
@@ -230,13 +236,13 @@ export default function GuestReply({kind, guest, rsvpName, onRsvpSaved}: ReplyPr
                     disabled={pending || !name.trim() || (!rsvp && !answer.trim())}>
                     {pending ? "Saving…" : rsvp ? "Send RSVP" : advice ? "Submit" : "Send note"} <ArrowRight size={18} aria-hidden="true" />
                   </button>
-                  {!rsvp && !pagesPreview && name && <p className="reply-caption">Sending again on this browser updates your note.</p>}
+                  {!rsvp && !pagesPreview && name && <p className="reply-caption">Use this link in the same browser to update your note.</p>}
                 </>
               )}
               {status === "error" && (
                 <p role="alert">
                   {pagesPreview ? "Nothing was sent. Submissions are unavailable in this preview."
-                    : "We couldn’t confirm your reply. Please try again."}
+                    : errorMessage}
                 </p>
               )}
             </>

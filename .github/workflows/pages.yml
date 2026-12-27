@@ -39,9 +39,14 @@ jobs:
             npm install --ignore-scripts --no-audit --no-fund --no-package-lock
           fi
       - name: Build Olive and check the combined site
+        env:
+          # Public write-only Apps Script deployment URL. Included in Olive's JS.
+          OLIVE_VERIFIED_SHEETS_URL: 'https://script.google.com/macros/s/AKfycbyeXbC4BKxd1BhZAqecbAgYxsiZ2yGRVj27VIhdPQpVQWdVrJrtVuCwexnIVTbaBQcd0w/exec'
         run: |
           set -eu
+          test -n "$OLIVE_VERIFIED_SHEETS_URL"
           node source/olive/build.mjs
+          grep -Fq -- "$OLIVE_VERIFIED_SHEETS_URL" docs/olive/assets/*.js
           for page in docs/{index,navy/index,lotus/index,olive/index}.html; do
             test -s "$page"
           done
