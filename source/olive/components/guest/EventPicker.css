@@ -46,15 +46,16 @@
     position:relative;
     left:50%;
     transform:translateX(-50%);
-    column-gap:2vw;
+    column-gap:3.5vw;
   }
   #rsvp .event-choices label {
     flex-direction:column;
     justify-content:center;
-    min-height:48px;
+    min-height:56px;
     min-width:min-content;
-    font-size:min(3vw,.9rem);
-    letter-spacing:-.025em; gap:5px;
+    font-size:min(3.45vw,.95rem);
+    letter-spacing:-.01em;
+    gap:8px;
   }
   #rsvp .event-choices span { white-space:nowrap }
   #rsvp .event-choices time { display:inline; font-weight:700 }

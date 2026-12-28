@@ -74,8 +74,9 @@ html,body,#root,#root * {font-family:"Josefin Sans",sans-serif!important}
 #root .wedding-invitation :is(.guest-reply,.wedding-city) h2 {font-size:var(--section-size)}
 #root .event-grid .wedding-event h2 {font-size:var(--event-size)}
 #root #city-picks h3 {font-size:var(--topic-size)}
+#root .city-copy strong {font-size:calc(var(--body-size) - .125rem)}
 #root .event-grid .wedding-event dl div dd,
-#root .wedding-invitation :is(.wedding-city>p,.advice-example,.advice-signature,.reply-question,.city-copy strong,.directions-pending) {font-size:var(--body-size)}
+#root .wedding-invitation :is(.wedding-city>p,.advice-example,.advice-signature,.reply-question,.directions-pending) {font-size:var(--body-size)}
 #root .wedding-invitation :is(.poster-rsvp,.reply-submit,.reply-link,.advice-heading button,.city-actions button,.wedding-event-copy>a,input:not([type=radio]),textarea) {font-size:var(--control-size)}
 #root .guest-reply :is(.reply-fields,.reply-options) label,
 #root .city-drawing button span {font-size:var(--label-size)}

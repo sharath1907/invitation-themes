@@ -180,7 +180,7 @@ export default function GuestReply({kind, guest, prefill = guest, rsvpName, onRs
     <section tabIndex={-1} id={rsvp ? "rsvp" : kind === "advice" ? "guestbook" : kind} className="guest-reply">
       {(rsvp || kind === "advice") && <div>
         {rsvp && <p className="wedding-date">RSVP · 16–18 April</p>}
-        <h2><span>{rsvp ? "We’d love to celebrate with you." : "Marriage 101"}</span></h2>
+        <h2><span>{rsvp ? "We’d love to celebrate with you!" : "Marriage 101"}</span></h2>
       </div>}
       <form onSubmit={submit}>
         {pagesPreview && <p className="reply-caption">Preview only. RSVP and note submissions are unavailable.</p>}

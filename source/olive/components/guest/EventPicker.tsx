@@ -46,7 +46,7 @@ export function EventPicker({choice,change}:{choice:Choice;change:(next:Choice)=
           <input type="checkbox" checked={choice.selected[k]}
             onChange={e=>change({...choice,edited:true,unknown:false,
               selected:{...choice.selected,[k]:e.target.checked}})}/>
-          <span>{title}<time dateTime={isoDay}> {new Date(isoDay).toLocaleDateString("en-GB", {
+          <span>{k === "muhurthamReception" ? "Muhurtham" : title}<time dateTime={isoDay}> {new Date(isoDay).toLocaleDateString("en-GB", {
             day:"numeric", month:"short", timeZone:"UTC"
           })}</time></span>
         </label>)}
