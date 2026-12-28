@@ -4,6 +4,14 @@ import tailwind from '@tailwindcss/vite'
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
+const cloudflare = process.argv.includes('--cloudflare')
+const base = cloudflare ? '/' : '/the-april-wedding/'
+if (cloudflare) {
+  // Keep branch previews disconnected from the production response sheet.
+  if (process.env.CF_PAGES_BRANCH !== 'main') delete process.env.OLIVE_VERIFIED_SHEETS_URL
+  else if (!process.env.OLIVE_VERIFIED_SHEETS_URL) throw new Error('Missing production RSVP URL')
+}
+
 // Olive clears dist and owns the project root. Build secondary routes afterwards.
 await import('./source/olive/build.mjs')
 for (const theme of ['navy', 'lotus']) {
@@ -18,7 +26,7 @@ for (const theme of ['navy', 'lotus']) {
     root: resolve('source', theme),
     configFile: false,
     envDir: false,
-    base: '/the-april-wedding/' + theme + '/',
+    base: base + theme + '/',
     publicDir: assets,
     plugins: [react(), tailwind()],
     build: {
@@ -33,5 +41,16 @@ for (const theme of ['navy', 'lotus']) {
   for (const route of ['edit','share']) {
     await mkdir(resolve(outDir,route), { recursive: true })
     await writeFile(resolve(outDir,route,'index.html'),html)
+  }
+}
+
+if (cloudflare) {
+  const host = process.env.WEDDING_PAGES_HOST || 'the-april-wedding.pages.dev'
+  if (!/^[a-z0-9-]+\.pages\.dev$/.test(host)) throw new Error('Invalid Pages hostname')
+  const oldRoot = 'https://sharath1907.github.io/the-april-wedding/'
+  for (const route of ['', 'navy', 'lotus', 'navy/edit', 'navy/share', 'lotus/edit', 'lotus/share']) {
+    const file = resolve('dist', route, 'index.html')
+    const html = await readFile(file, 'utf8')
+    await writeFile(file, html.replaceAll(oldRoot, 'https://' + host + '/'))
   }
 }

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
+    "build:cloudflare": "tsc --noEmit && node build.mjs --cloudflare",
     "preview": "node preview.mjs"
   },
   "engines": {

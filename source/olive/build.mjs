@@ -8,6 +8,6 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
   throw new Error("Expected an Apps Script production URL");
 await build({define:{__OLIVE_SHEETS_URL__:JSON.stringify(endpoint)},root,configFile:false,envDir:false,mode:"pages",
   resolve:{alias:{"@":root}},plugins:[react(),tailwind()],
-  base:"/the-april-wedding/",
+  base:process.argv.includes("--cloudflare") ? "/" : "/the-april-wedding/",
   build:{outDir:"../../dist",emptyOutDir:true}
 });
