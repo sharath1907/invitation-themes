@@ -1,6 +1,6 @@
 # Olive • 5202
 
-From the repository root with the existing dependencies, run `node source/olive/build.mjs`. This replaces only docs/olive. The top-level build.mjs builds Navy and Lotus separately. Run `node preview.mjs` and open /invitation-themes/olive/ on that local server.
+Run `npm run build` at the repository root to build all three sites into dist. Run `npm run preview` and open /the-april-wedding/. The standalone Olive build clears dist, so use the combined build for publication.
 
 Edit pages/WeddingInvitation.tsx for the invitation, components/guest/BangaloreMap.tsx for destinations, components/guest/adviceExamples.ts for questions and components/guest/GuestReply.tsx for form behavior. The final typography rules are in type.css. The artwork, icons and Josefin Sans font files are in public/.
 

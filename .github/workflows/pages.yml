@@ -4,8 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'source/olive/**'
+      - 'source/**'
       - 'docs/**'
+      - 'build.mjs'
+      - 'tsconfig.json'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/pages.yml'
@@ -45,17 +47,19 @@ jobs:
         run: |
           set -eu
           test -n "$OLIVE_VERIFIED_SHEETS_URL"
-          node source/olive/build.mjs
-          grep -Fq -- "$OLIVE_VERIFIED_SHEETS_URL" docs/olive/assets/*.js
-          for page in docs/{index,navy/index,lotus/index,olive/index}.html; do
+          npm run build
+          grep -Fq -- "$OLIVE_VERIFIED_SHEETS_URL" dist/assets/*.js
+          for page in dist/{index,navy/index,lotus/index,navy/edit/index,navy/share/index,lotus/edit/index,lotus/share/index}.html; do
             test -s "$page"
+            grep -q '/the-april-wedding/' "$page"
           done
-          grep -q '/invitation-themes/olive/assets/' docs/olive/index.html
-          git diff --exit-code HEAD -- docs ':!docs/olive'
-          test -z "$(find docs -type l -print -quit)"
+          grep -q '/the-april-wedding/assets/' dist/index.html
+          git diff --exit-code HEAD -- docs
+          test -z "$(find dist -type l -print -quit)"
+          test -z "$(find dist -iname '*.mp3' -print -quit)"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: docs
+          path: dist
 
   deploy:
     needs: build

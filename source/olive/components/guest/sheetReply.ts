@@ -15,6 +15,7 @@ export async function sendToSheet(body: object) {
   if (result?.saved === true && result.requestId === requestId) return "";
   if (result?.saved === false) {
     if (result.code === "busy") return "Please wait a minute and try again. Your reply hasn’t been saved.";
+    if (result.code === "refresh") return "Your reply has newer details. Refresh before editing it again.";
     if (result.code === "invalid") return "Check your name and reply, then try again.";
     if (result.code === "unavailable") return "Submissions are paused. Nothing was sent to the sheet.";
   }

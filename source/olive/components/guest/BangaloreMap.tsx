@@ -1,6 +1,12 @@
 import { useState } from "react";
-import { ArrowUpRight, Palette, Trophy, ChevronLeft, ChevronRight, Coffee, Footprints, IceCreamCone, Martini, Utensils, CookingPot, Gamepad2, Shuffle, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Palette, Trophy, ChevronLeft, ChevronRight, Coffee, Footprints, IceCreamCone, Martini, Utensils, createLucideIcon, Gamepad2, Shuffle, type LucideIcon } from "lucide-react";
 import "./BangaloreMap.css";
+
+// Folded triangular dosa.
+const Dosa = createLucideIcon("Dosa", [
+  ["path", { d: "M2 18 10.8 4.7q.8-1.3 1.8 0L22 18q-8.5 3.4-20 0Z", key: "edge" }],
+  ["path", { d: "M2 18l14.3-8.2M8 18.9l10.3-6.1", key: "fold" }],
+]);
 
 type PickLink = { name: string; href: string };
 type Topic = { label: string; icon: LucideIcon; picks: PickLink[] };
@@ -10,7 +16,7 @@ function place(name: string, query = name): PickLink {
 }
 
 const topics: Topic[] = [
-  { label: "Breakfast", icon: CookingPot, picks: [
+  { label: "Breakfast", icon: Dosa, picks: [
     place("Bengaluru Cafe", "Bengaluru Cafe Jayanagar"),
     place("Malgudi Mylari Mane"),
   ] },

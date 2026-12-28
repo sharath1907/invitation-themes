@@ -9,15 +9,7 @@ import "./WeddingInvitation.css";
 import "./InvitationDetails.css";
 import "./LotusPaper.css";
 
-// Exact Google Maps routes from the two hall listings at Chamara Vajra.
-const muktaDirections = "https://www.google.com/maps/dir//Mukta,+Private+Limited,+Chamara+Vajra,+Chamundi+Hotel,+Jayamahal+Main+Rd,+Bengaluru,+Karnataka+560006/@13.0026012,77.5926008,18z/data=!4m16!1m7!3m6!1s0x3bae170fb6b434ef:0xb104e38d14592e06!2sMukta!8m2!3d13.0027204!4d77.5925954!16s%2Fg%2F11h1rbkfnv!4m7!1m0!1m5!1m1!1s0x3bae170fb6b434ef:0xb104e38d14592e06!2m2!1d77.5925954!2d13.0027204";
-const maanikyaDirections = "https://www.google.com/maps/dir//2H2V%2B8HR+Maanikya,+Jayamahal+Main+Rd,+Munireddypalya,+J.C.Nagar,+Bengaluru,+Karnataka+560006/@13.0008692,77.5938754,18z/data=!4m16!1m7!3m6!1s0x3bae17cbde166c55:0x166cc1167e992700!2sMaanikya!8m2!3d13.0008692!4d77.5938754!16s%2Fg%2F11vj5z91wd!4m7!1m0!1m5!1m1!1s0x3bae17cbde166c55:0x166cc1167e992700!2m2!1d77.5941616!2d13.0009025";
-
-const events = [
-  { id: "sangeet", title: "Cocktail Party", date: "Friday · 16 April", time: "7:00 p.m. onwards", place: "Mukta, Chamara Vajra", maps: muktaDirections },
-  { id: "mehendi", title: "Mehendi", date: "Saturday · 17 April", time: "6:00–10:00 p.m.", place: "Bangalore Golf Club · tentative", maps: null },
-  { id: "muhurtham", title: "Muhurtham & Reception", date: "Sunday · 18 April", time: "9:00–9:45 a.m.", place: "Maanikya, Chamara Vajra", maps: maanikyaDirections },
-] as const;
+import { events } from "./schedule";
 
 export default function WeddingInvitation({ editing = false }: { editing?: boolean }) {
   const { hash, search } = useLocation();
@@ -88,17 +80,19 @@ function Invitation({ guest, editing }: { guest: string; editing: boolean }) {
         event.target.closest<HTMLAnchorElement>('.wedding-invitation a[href^="#"]');
       if (!link) return;
       const section = document.getElementById(link.hash.slice(1));
-      if (!section) return;
+      const scroller = section?.closest<HTMLElement>(".invitation-scroll");
+      if (!section || !scroller) return;
       cancelArrival();
       const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      const inset = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
       const destination = Math.min(
-        section.getBoundingClientRect().top + window.scrollY - margin,
-        document.documentElement.scrollHeight - window.innerHeight,
+        section.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - margin - inset,
+        scroller.scrollHeight - scroller.clientHeight,
       );
       const start = performance.now();
-      function approach(now: number) {
+      const approach = (now: number) => {
         if (now - start > 1800 || !section?.matches(":target")) return;
-        if (Math.abs(window.scrollY - destination) > 100) {
+        if (Math.abs(scroller.scrollTop - destination) > 100) {
           frame = requestAnimationFrame(approach);
           return;
         }
@@ -127,17 +121,33 @@ function Invitation({ guest, editing }: { guest: string; editing: boolean }) {
       document.removeEventListener("click", arrival);
     };
   }, []);
-  const [rsvpName, setRsvpName] = useState(() => readRsvpName(guest));
+  // The additional RSVP opens without an opener. Keep its scope off the URL
+  // and stable across reloads in that tab, separate from every invitation name.
+  const [scope] = useState(() => {
+    if (params.get("another") !== "1") return guest;
+    const key = "olive-additional-party";
+    // Invitation names strip newlines, so this namespace cannot match a name.
+    const fresh = "additional\n" + crypto.randomUUID();
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (saved) return saved;
+      sessionStorage.setItem(key, fresh);
+      return fresh;
+    } catch {
+      return fresh;
+    }
+  });
+  const [rsvpName, setRsvpName] = useState(() => readRsvpName(scope));
   useEffect(() => {
     function syncRsvpName(event: StorageEvent) {
       if (event.key === null || event.key.startsWith("olive-preview-rsvp-name-") ||
-          event.key === "olive-preview-response-rsvp:" + guest) {
-        setRsvpName(readRsvpName(guest));
+          event.key === "olive-preview-response-rsvp:" + scope) {
+        setRsvpName(readRsvpName(scope));
       }
     }
     window.addEventListener("storage", syncRsvpName);
     return () => window.removeEventListener("storage", syncRsvpName);
-  }, [guest]);
+  }, [scope]);
   useEffect(() => {
     const section = document.getElementById(location.hash.slice(1));
     if (!section) return;
@@ -158,14 +168,14 @@ function Invitation({ guest, editing }: { guest: string; editing: boolean }) {
       )}
       <header className="wedding-poster">
         <div>
-          {guest && <p className="guest-greeting">Dear {guest}, come celebrate with us</p>}
           <p className="wedding-date">16–18 April 2027 · Bangalore</p>
           <h1><span>Anjana</span> <i><span>&amp;</span></i> <span>Sharath</span></h1>
           <a className="poster-rsvp" href="#rsvp">RSVP</a>
         </div>
       </header>
       <div className="event-grid">
-      {events.map(({ id, title, date, time, place, maps }) => {
+      {events.map(event => {
+        const { id, title, date, time, place, maps } = event;
         const key = id === "sangeet" ? "cocktail" : id;
         const card = cardTheme(key, params, showPicker);
         return (
@@ -193,7 +203,7 @@ function Invitation({ guest, editing }: { guest: string; editing: boolean }) {
                 </div>
                 <div id="reception">
                   <dt>Reception</dt>
-                  <dd>11:00 a.m. onwards</dd>
+                  <dd>{event.reception.time}</dd>
                 </div>
                 <div>
                   <dt>Venue</dt>
@@ -213,13 +223,13 @@ function Invitation({ guest, editing }: { guest: string; editing: boolean }) {
         );
       })}
       </div>
-      <GuestReply kind="rsvp" guest={guest} rsvpName={rsvpName} onRsvpSaved={setRsvpName} />
+      <GuestReply kind="rsvp" guest={scope} prefill={guest} rsvpName={rsvpName} onRsvpSaved={setRsvpName} />
       <section tabIndex={-1} className="wedding-city" id="city" aria-labelledby="bangalore-title">
         <h2 id="bangalore-title">Bangalore through our POV</h2>
         <p>Here’s where we’d take you in our favourite city.</p>
         <BangaloreMap />
       </section>
-      <GuestReply kind="advice" guest={guest} rsvpName={rsvpName} />
+      <GuestReply kind="advice" guest={scope} prefill={guest} rsvpName={rsvpName} />
       <footer className="invitation-footer" aria-hidden="true" />
     </main>
   );

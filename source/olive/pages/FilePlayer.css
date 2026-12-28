@@ -1,0 +1,12 @@
+#root:has(> .invitation-scroll){position:fixed;inset:0;height:100vh;height:100dvh;min-height:0}
+.invitation-scroll:focus-visible{outline:2px solid #687452;outline-offset:-2px}
+#root:has(.sound-switch) .invitation-scroll{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+.invitation-scroll{height:100%;overflow:auto;scroll-padding-block:6px 10px;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:no-preference){.invitation-scroll{scroll-behavior:smooth}}
+.sound-switch{position:fixed;z-index:10;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+.sound-switch button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;padding:0;color:#23321d;background:transparent;cursor:pointer}
+.sound-switch button::before{content:"";grid-area:1/1;width:30px;height:30px;background:#faf6eaf5;border-radius:50%}
+.sound-switch button svg{grid-area:1/1;position:relative}
+.sound-switch button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px #23321d}
+.sound-switch span:not(:empty){position:absolute;right:50px;top:0;width:min(210px,65vw);padding:8px 12px;border-radius:12px;background:#243420;color:white;font-size:14px;line-height:1.25;pointer-events:none}
+@media(max-width:470px){#root:has(.sound-switch) .wedding-poster{padding-top:3.7rem}}

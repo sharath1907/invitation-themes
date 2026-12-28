@@ -2,12 +2,12 @@ import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 
-const root = resolve('docs')
-const prefix = '/invitation-themes/'
+const root = resolve('dist')
+const prefix = '/the-april-wedding/'
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png',
   '.ico':'image/x-icon','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp',
-  '.txt':'text/plain; charset=utf-8'}
+  '.ttf':'font/ttf','.txt':'text/plain; charset=utf-8'}
 createServer(async (req,res) => {
   try {
     const url = new URL(req.url,'http://127.0.0.1')
