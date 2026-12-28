@@ -38,3 +38,24 @@
   text-decoration:underline;
   text-underline-offset:.2em;
 }
+
+#rsvp .event-choices time { display:none }
+@media (max-width:649px) {
+  #rsvp .event-choices {
+    width:calc(100vw - 1rem);
+    position:relative;
+    left:50%;
+    transform:translateX(-50%);
+    column-gap:2vw;
+  }
+  #rsvp .event-choices label {
+    flex-direction:column;
+    justify-content:center;
+    min-height:48px;
+    min-width:min-content;
+    font-size:min(3vw,.9rem);
+    letter-spacing:-.025em; gap:5px;
+  }
+  #rsvp .event-choices span { white-space:nowrap }
+  #rsvp .event-choices time { display:inline; font-weight:700 }
+}

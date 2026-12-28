@@ -41,12 +41,14 @@ export function EventPicker({choice,change}:{choice:Choice;change:(next:Choice)=
   const error=attendanceError(choice);
   return <div className="event-picker" role="group" aria-label="Events you’ll attend">
     <div className="event-choices">
-      {events.map(({attendanceKey:k,title,date})=>
+      {events.map(({attendanceKey:k,title,date,isoDay})=>
         <label key={k} title={date}>
           <input type="checkbox" checked={choice.selected[k]}
             onChange={e=>change({...choice,edited:true,unknown:false,
               selected:{...choice.selected,[k]:e.target.checked}})}/>
-          <span>{title}</span>
+          <span>{title}<time dateTime={isoDay}> {new Date(isoDay).toLocaleDateString("en-GB", {
+            day:"numeric", month:"short", timeZone:"UTC"
+          })}</time></span>
         </label>)}
     </div>
     {error && <p role="status">{error}</p>}

@@ -54,9 +54,9 @@ export default function EventCalendar({selected}:{selected:Selection}) {
   const items=entries(selected);
   if(!items.length) return null;
   return <div className="event-calendar">
-    <a className="calendar-file" download="Anjana-Sharath.ics" aria-label="Download .ics for your selected events"
+    <a className="calendar-file" download="Anjana-Sharath.ics" aria-label="Add to Calendar (download .ics for your selected events)"
        href={"data:text/calendar;charset=utf-8,"+encodeURIComponent(calendar(items))}>
-      <CalendarPlus size={17} aria-hidden="true"/> Download .ics
+      <CalendarPlus size={17} aria-hidden="true"/> Add to Calendar
     </a>
   </div>;
 }

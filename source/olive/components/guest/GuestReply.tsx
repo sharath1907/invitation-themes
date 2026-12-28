@@ -134,10 +134,6 @@ export default function GuestReply({kind, guest, prefill = guest, rsvpName, onRs
     return () => window.removeEventListener("storage", syncAttendance);
   }, [rsvp, guest, status, choice?.edited]);
 
-  const another = <a className="reply-link another-party" href="?another=1#rsvp"
-    target="_blank" rel="noopener noreferrer" aria-label="Submit another RSVP (opens a new tab)">
-    Submit another RSVP ↗
-  </a>;
   const remaining = 1500 - answer.length;
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -196,8 +192,6 @@ export default function GuestReply({kind, guest, prefill = guest, rsvpName, onRs
               {attending && <EventSummary selected={selected}/>}
               {rsvp && attending && <EventCalendar selected={selected}/>}
               <button type="button" className="reply-submit" onClick={() => setStatus("idle")}>Edit reply</button>
-              {rsvp && <a className="reply-link" href="#guestbook">Go to your note <ArrowRight size={16} aria-hidden="true" /></a>}
-              {rsvp && another}
             </div>
           ) : (
             <>
@@ -265,7 +259,6 @@ export default function GuestReply({kind, guest, prefill = guest, rsvpName, onRs
                     disabled={pending || !ready || !name.trim() || (!rsvp && !answer.trim())}>
                     {pending ? "Saving…" : rsvp ? (attending ? (rsvpName ? "Update RSVP" : "Send RSVP") : "Send decline") : advice ? "Submit" : "Send note"} <ArrowRight size={18} aria-hidden="true" />
                   </button>
-                  {rsvp && rsvpName && another}
                   {!rsvp && !pagesPreview && name && <p className="reply-caption">Use this link in the same browser to update your note.</p>}
                 </>
               )}
